@@ -1,37 +1,44 @@
 # Wordle în limba română
 
-Joc de ghicire a unui cuvânt românesc de cinci litere, cu stare imutabilă,
-reducer pur, tipuri sumă, aleatorism injectat și asistent cu filtrare leneșă.
+Acesta este un joc în care trebuie să ghicești un cuvânt în limba română, format din cinci litere. Proiectul include verificarea literelor, alegerea unui cuvânt aleatoriu și un mic sistem care te ajută să găsești cuvintele posibile.
 
-## Structură
-- `domain.py`: starea imutabilă și tipurile sumă.
-- `wordle.py`: algoritmul de marcaje, reducerul și filtrarea candidaților.
-- `dictionary.py`: încărcarea dicționarului și alegerea secretului.
-- `app.py`: interfața în terminal.
-- `data/cuvinte.txt`: dicționar demonstrativ.
-- `tests/`: teste unitare și teste Hypothesis.
+## Structura proiectului
 
-## Rulare
-```bash
-python -m pip install -r requirements.txt
-python app.py
-```
+- `domain.py` – conține starea jocului și tipurile folosite.
+- `wordle.py` – se ocupă de verificarea cuvintelor și de logica jocului.
+- `dictionary.py` – încarcă lista de cuvinte și alege cuvântul de ghicit.
+- `app.py` – partea de joc care rulează în terminal.
+- `data/cuvinte.txt` – lista de cuvinte folosită în joc.
+- `tests/` – conține testele pentru verificarea programului.
 
-## Testare
-```bash
-python -m pytest -q
-```
+## Cum se rulează
 
-## Verificare tipuri
-```bash
-python -m mypy domain.py wordle.py dictionary.py app.py
-```
+Mai întâi, instalează librăriile necesare:
+
+`python -m pip install -r requirements.txt`
+
+Apoi pornește jocul:
+
+`python app.py`
+
+## Cum se testează
+
+Pentru a rula testele, folosește comanda:
+
+`python -m pytest -q`
+
+## Verificarea codului
+
+Pentru a verifica dacă există probleme legate de tipurile de date, rulează:
+
+`python -m mypy domain.py wordle.py dictionary.py app.py`
 
 ## Diacritice
-Se folosește normalizarea Unicode NFC și `casefold()`. Diacriticele sunt
-păstrate: `s` și `ș` sunt litere diferite, la fel `a` și `ă`.
+
+Programul acceptă diacriticele din limba română și face diferența între litere precum `s` și `ș`, respectiv `a` și `ă`.
 
 ## Complexitate
-Pentru lungimea fixă L=5, evaluarea marcajelor este O(L²).
-Filtrarea este O(W × H × L²), unde W este numărul cuvintelor și H
-numărul încercărilor. Dicționarul inclus este demonstrativ și poate fi extins.
+
+Verificarea unui cuvânt are complexitatea O(L²), unde L este lungimea cuvântului (5 litere).
+
+Filtrarea cuvintelor posibile depinde de numărul de cuvinte din dicționar și de numărul încercărilor făcute. Dicționarul inclus este unul demonstrativ, dar poate fi completat cu mai multe cuvinte.
